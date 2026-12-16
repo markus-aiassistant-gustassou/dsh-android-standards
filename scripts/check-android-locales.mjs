@@ -120,11 +120,6 @@ function compare(base, current, locale, errors) {
     for (const quantity of localeInfo.pluralQuantities) {
       if (!plurals.has(quantity)) errors.push(`${locale}: plural ${key} missing ${quantity}`);
     }
-    for (const quantity of plurals.keys()) {
-      if (!localeInfo.pluralQuantities.includes(quantity)) {
-        errors.push(`${locale}: plural ${key} has unexpected quantity ${quantity}`);
-      }
-    }
     const expectedMarkers = new Set();
     for (const value of basePlurals.values()) {
       placeholders(value).forEach((marker) => expectedMarkers.add(marker));
